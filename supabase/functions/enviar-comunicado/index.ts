@@ -4,20 +4,21 @@
 // o primeiro lote do dia. O restante sai nos dias seguintes, pelo
 // processar-fila-comunicados (agendado no Cron do Supabase).
 //
-// Por que fila: o plano gratuito do Resend entrega ~100 e-mails por dia.
-// Com 263 associadas, um disparo único seria recusado no meio do caminho.
+// Por que fila: o plano gratuito da Brevo entrega ~300 e-mails por dia.
+// Com 263 associadas, dá pra sair tudo num disparo só, mas a fila continua
+// existindo para absorver crescimento da base ou queda de cota.
 //
 // Segurança: só executa se o chamador for admin (profiles.is_admin).
 // O JWT do admin chega no header Authorization (o cliente Supabase
 // do admin.html envia automaticamente ao usar sb.functions.invoke).
 //
 // Variáveis de ambiente (secrets) necessárias — ver docs/COMUNICADOS-setup.md:
-//   RESEND_API_KEY        chave da API do Resend
+//   BREVO_API_KEY         chave da API da Brevo
 //   COMUNICADOS_FROM      remetente, ex: "ABENFO-RJ <comunicados@abenforj.org.br>"
 //   COMUNICADOS_REPLY_TO  ex: "abenforio@gmail.com"
 //   UNSUB_SECRET          segredo p/ assinar o link de descadastro
 //   SITE_URL              ex: "https://abenforj.org.br"
-//   LIMITE_DIARIO         opcional, padrão 95 (cota diária do Resend)
+//   LIMITE_DIARIO         opcional, padrão 290 (cota diária da Brevo)
 // (SUPABASE_URL, SUPABASE_ANON_KEY e SUPABASE_SERVICE_ROLE_KEY são injetadas automaticamente.)
 // ============================================================
 
@@ -30,6 +31,7 @@ import {
   emailValido,
   enviadosHoje,
   lerEnv,
+  parseRemetente,
   processarComunicado,
 } from "../_shared/envio.ts";
 
@@ -52,7 +54,7 @@ Deno.serve(async (req) => {
     const SERVICE_KEY = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const env = lerEnv();
 
-    if (!env.RESEND_API_KEY) return json({ erro: "RESEND_API_KEY não configurada no servidor." }, 500);
+    if (!env.BREVO_API_KEY) return json({ erro: "BREVO_API_KEY não configurada no servidor." }, 500);
 
     // ---- 1) Autenticação: quem está chamando? ----
     const authHeader = req.headers.get("Authorization");
@@ -88,24 +90,24 @@ Deno.serve(async (req) => {
 
       const sig = await assinarEmail(teste, env.UNSUB_SECRET);
       const unsubUrl = `${env.SITE_URL}/descadastrar.html?email=${encodeURIComponent(teste)}&sig=${sig}`;
-      const resp = await fetch("https://api.resend.com/emails", {
+      const resp = await fetch("https://api.brevo.com/v3/smtp/email", {
         method: "POST",
         headers: {
-          "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+          "api-key": env.BREVO_API_KEY,
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: env.FROM,
-          to: [teste],
-          reply_to: env.REPLY_TO,
+          sender: parseRemetente(env.FROM),
+          to: [{ email: teste }],
+          replyTo: { email: env.REPLY_TO },
           subject: assunto,
-          html: comRodapeDescadastro(corpoHtml, unsubUrl),
+          htmlContent: comRodapeDescadastro(corpoHtml, unsubUrl),
         }),
       });
 
       if (!resp.ok) {
         const txt = (await resp.text().catch(() => resp.statusText)).slice(0, 300);
-        return json({ erro: `O Resend recusou o teste. HTTP ${resp.status}: ${txt}` }, 502);
+        return json({ erro: `A Brevo recusou o teste. HTTP ${resp.status}: ${txt}` }, 502);
       }
 
       await admin.from("comunicados").insert({

@@ -46,7 +46,7 @@ Deno.serve(async (req) => {
     const FILA_SECRET = Deno.env.get("FILA_SECRET") ?? "";
     const env = lerEnv();
 
-    if (!env.RESEND_API_KEY) return json({ erro: "RESEND_API_KEY não configurada no servidor." }, 500);
+    if (!env.BREVO_API_KEY) return json({ erro: "BREVO_API_KEY não configurada no servidor." }, 500);
 
     const admin = createClient(SUPABASE_URL, SERVICE_KEY);
 
@@ -107,7 +107,7 @@ Deno.serve(async (req) => {
         enviados: r.enviados, falhas: r.falhas,
         restantes: r.restantes, concluido: r.concluido, motivo: r.motivo,
       });
-      // Erro transitório (Resend fora do ar, cota estourada): para a rodada.
+      // Erro transitório (Brevo fora do ar, cota estourada): para a rodada.
       if (r.motivo) break;
     }
 

@@ -3,13 +3,14 @@
 //   enviar-comunicado            (enfileira e manda o primeiro lote)
 //   processar-fila-comunicados   (manda os lotes dos dias seguintes)
 //
-// A cota do Resend é diária. Cada rodada calcula quanto ainda cabe hoje
+// A cota da Brevo é diária. Cada rodada calcula quanto ainda cabe hoje
 // antes de enviar, então nenhum e-mail é recusado por estouro de limite.
 // ============================================================
 
-// Máximo aceito pelo endpoint /emails/batch do Resend numa chamada.
-const LOTE_RESEND = 100;
-// Respeita o limite de ~2 requisições por segundo.
+// Quantas versões (destinatárias) por chamada ao messageVersions da Brevo
+// (o limite da Brevo é 1000 por chamada; mantido em 100 por segurança).
+const TAMANHO_LOTE = 100;
+// Pausa entre lotes. A Brevo aceita bem mais que isso, mas não há pressa.
 const PAUSA_ENTRE_LOTES_MS = 600;
 // Depois disso a destinatária vira 'falha' e para de ser tentada.
 const MAX_TENTATIVAS = 5;
@@ -24,14 +25,14 @@ export interface ResultadoRodada {
   motivo?: string;
 }
 
-// Quantos e-mails ainda cabem hoje. O padrão de 95 (e não 100) deixa uma
-// folga para os envios de teste, que consomem a mesma cota do Resend.
+// Quantos e-mails ainda cabem hoje. O padrão de 290 (e não 300) deixa uma
+// folga para os envios de teste, que consomem a mesma cota da Brevo.
 export function cotaDiaria(): number {
-  const n = Number(Deno.env.get("LIMITE_DIARIO") ?? "95");
-  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 95;
+  const n = Number(Deno.env.get("LIMITE_DIARIO") ?? "290");
+  return Number.isFinite(n) && n > 0 ? Math.floor(n) : 290;
 }
 
-// A cota do Resend zera à meia-noite UTC, então a contagem segue o mesmo corte.
+// Contagem própria (não consulta a Brevo), cortada à meia-noite UTC.
 export async function enviadosHoje(admin: any): Promise<number> {
   const inicioDoDia = new Date();
   inicioDoDia.setUTCHours(0, 0, 0, 0);
@@ -74,7 +75,7 @@ export function comRodapeDescadastro(html: string, unsubUrl: string): string {
 }
 
 interface Env {
-  RESEND_API_KEY: string;
+  BREVO_API_KEY: string;
   FROM: string;
   REPLY_TO: string;
   UNSUB_SECRET: string;
@@ -83,15 +84,27 @@ interface Env {
 
 export function lerEnv(): Env {
   return {
-    RESEND_API_KEY: Deno.env.get("RESEND_API_KEY") ?? "",
-    FROM: Deno.env.get("COMUNICADOS_FROM") ?? "ABENFO-RJ <onboarding@resend.dev>",
+    BREVO_API_KEY: Deno.env.get("BREVO_API_KEY") ?? "",
+    FROM: Deno.env.get("COMUNICADOS_FROM") ?? "ABENFO-RJ <comunicados@abenforj.org.br>",
     REPLY_TO: Deno.env.get("COMUNICADOS_REPLY_TO") ?? "abenforio@gmail.com",
     UNSUB_SECRET: Deno.env.get("UNSUB_SECRET") ?? "troque-este-segredo",
     SITE_URL: Deno.env.get("SITE_URL") ?? "https://abenforj.org.br",
   };
 }
 
-// Monta o payload de um lote e entrega ao Resend.
+// "Nome <email@dominio>" ou só "email@dominio" -> objeto remetente da Brevo.
+export function parseRemetente(from: string): { email: string; name?: string } {
+  const m = from.match(/^\s*"?([^"<]*)"?\s*<([^>]+)>\s*$/);
+  if (m) {
+    const nome = m[1].trim();
+    return nome ? { email: m[2].trim(), name: nome } : { email: m[2].trim() };
+  }
+  return { email: from.trim() };
+}
+
+// Monta o payload de um lote (via messageVersions) e entrega à Brevo.
+// Cada versão tem seu próprio destinatário e link de descadastro, então
+// ninguém vê o e-mail das outras destinatárias (equivalente ao /emails/batch).
 // Devolve 'ok', 'transitorio' (tenta de novo depois) ou 'permanente'.
 async function entregarLote(
   env: Env,
@@ -99,15 +112,12 @@ async function entregarLote(
   corpoHtml: string,
   lote: { email: string; nome: string | null }[],
 ): Promise<{ tipo: "ok" | "transitorio" | "permanente"; erro?: string }> {
-  const payload = await Promise.all(lote.map(async (d) => {
+  const messageVersions = await Promise.all(lote.map(async (d) => {
     const sig = await assinarEmail(d.email, env.UNSUB_SECRET);
     const unsubUrl = `${env.SITE_URL}/descadastrar.html?email=${encodeURIComponent(d.email)}&sig=${sig}`;
     return {
-      from: env.FROM,
-      to: [d.email],
-      reply_to: env.REPLY_TO,
-      subject: assunto,
-      html: comRodapeDescadastro(corpoHtml, unsubUrl),
+      to: [d.nome ? { email: d.email, name: d.nome } : { email: d.email }],
+      htmlContent: comRodapeDescadastro(corpoHtml, unsubUrl),
       headers: {
         "List-Unsubscribe": `<${unsubUrl}>, <mailto:${env.REPLY_TO}?subject=Descadastrar>`,
       },
@@ -116,13 +126,19 @@ async function entregarLote(
 
   let resp: Response;
   try {
-    resp = await fetch("https://api.resend.com/emails/batch", {
+    resp = await fetch("https://api.brevo.com/v3/smtp/email", {
       method: "POST",
       headers: {
-        "Authorization": `Bearer ${env.RESEND_API_KEY}`,
+        "api-key": env.BREVO_API_KEY,
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(payload),
+      body: JSON.stringify({
+        sender: parseRemetente(env.FROM),
+        replyTo: { email: env.REPLY_TO },
+        subject: assunto,
+        htmlContent: corpoHtml,
+        messageVersions,
+      }),
     });
   } catch (e) {
     // Rede falhou: ninguém foi entregue, tenta de novo no próximo lote.
@@ -132,7 +148,7 @@ async function entregarLote(
   if (resp.ok) return { tipo: "ok" };
 
   const txt = (await resp.text().catch(() => resp.statusText)).slice(0, 300);
-  // 429 = cota/rate limit, 5xx = problema do Resend. Nos dois casos vale insistir.
+  // 429 = cota/rate limit, 5xx = problema da Brevo. Nos dois casos vale insistir.
   const transitorio = resp.status === 429 || resp.status >= 500;
   return { tipo: transitorio ? "transitorio" : "permanente", erro: `HTTP ${resp.status}: ${txt}` };
 }
@@ -160,7 +176,7 @@ export async function processarComunicado(
 
   while (enviados + falhas < orcamento) {
     const faltaNoOrcamento = orcamento - enviados - falhas;
-    const tamanho = Math.min(LOTE_RESEND, faltaNoOrcamento);
+    const tamanho = Math.min(TAMANHO_LOTE, faltaNoOrcamento);
 
     const { data: pendentes, error: pendErr } = await admin
       .from("comunicado_destinatarios")
