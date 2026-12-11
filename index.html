@@ -29,7 +29,6 @@
           <li><a href="missao.html">Missão</a></li>
           <li><a href="diretoria.html">Diretoria</a></li>
           <li><a href="eventos-passados.html">Cursos e Eventos</a></li>
-          <li><a href="eventos.html">ECOS DO ENEON</a></li>
           <li><a href="lai.html">Transparência</a></li>
           <li><a href="contato.html">Contato</a></li>
           <li><a href="/login" class="btn btn-entrar" style="padding:0.5rem 1rem;font-size:0.9rem;min-height:0;">Entrar</a></li>
@@ -55,23 +54,6 @@
       </div>
     </section>
 
-    <section class="eneon-banner" aria-label="ECOS DO ENEON 2026">
-      <div class="container">
-        <div class="eneon-banner-grid">
-          <img src="assets/eneon/icone-ecos-eneon.png" alt="" class="eneon-icone" loading="lazy" aria-hidden="true">
-          <div class="eneon-info">
-            <span class="eyebrow">Inscrições abertas</span>
-            <h2><strong>ECOS DO ENEON</strong> <span class="tema-inline">Norte Fluminense</span></h2>
-            <p class="subtitulo">I Encontro Regional de Atenção ao Parto e Nascimento do Norte Fluminense</p>
-            <p class="data-local">4 e 5 de dezembro de 2026 · UFRJ Macaé · Macaé, RJ</p>
-            <p class="eneon-certificados">Inscrições abertas — sócias ou não. Submissão de trabalhos científicos aberta de 1º a 20 de novembro. Dúvidas: <a href="mailto:abenforio@gmail.com">abenforio@gmail.com</a>.</p>
-            <a href="eventos.html" class="btn btn-eneon">Conhecer o ECOS DO ENEON</a>
-          </div>
-        </div>
-      </div>
-    </section>
-    <div class="eneon-faixa-cores" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
-
     <section class="section">
       <div class="container">
         <div class="section-header">
@@ -96,7 +78,7 @@
           <article class="card">
             <h3>Eventos</h3>
             <p>Encontros, seminários e fóruns promovidos pela Abenfo RJ e parceiros, abertos à categoria.</p>
-            <a href="eventos.html">Ver agenda →</a>
+            <a href="eventos-passados.html">Ver agenda →</a>
           </article>
         </div>
       </div>
@@ -149,7 +131,6 @@
             <li><a href="missao.html">Missão</a></li>
             <li><a href="diretoria.html">Diretoria</a></li>
             <li><a href="eventos-passados.html">Cursos e Eventos</a></li>
-            <li><a href="eventos.html">ECOS DO ENEON</a></li>
           </ul>
         </div>
         <div>
@@ -182,27 +163,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Pop-up: convite para o ECOS DO ENEON. Aparece na 1ª visita (localStorage)
-       e some sozinho em 05/12/2026, o dia seguinte ao evento — ver js/main.js.
-       Substituiu o aviso do Seminário Agosto Lilás (encerrado). -->
-  <div id="modal-boas-vindas" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Convite para o ECOS DO ENEON"
-       data-modal-key="abenfo_modal_ecos_eneon_v1" data-modal-expira="2026-12-05T00:00:00-03:00" hidden>
-    <div class="modal">
-      <button class="modal-close" type="button" aria-label="Fechar">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <span class="modal-data">4 e 5 de dezembro de 2026 · Macaé, RJ</span>
-      <h2>Quer participar do ECOS DO ENEON?</h2>
-      <p style="font-size:0.95rem;color:var(--texto);margin-bottom:1.25rem;">
-        O ECOS DO ENEON — I Encontro Regional de Atenção ao Parto e Nascimento do Norte Fluminense —
-        será realizado em <strong>Macaé</strong>, nos dias <strong>4 e 5 de dezembro de 2026</strong>.
-        Sócias e não-sócias podem participar.
-      </p>
-      <a href="eventos.html" class="btn btn-solid" style="width:100%;">Quero me inscrever</a>
-      <p style="font-size:0.85rem;margin-top:0.75rem;"><a href="programacao-ecos-eneon.html">Ver programação completa</a></p>
-    </div>
-  </div>
 
   <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
   <script src="js/main.js"></script>

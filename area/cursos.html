@@ -259,7 +259,7 @@
                 '<span>Eventos já realizados aparecem no seu <strong>Histórico de participações</strong>, mais abaixo. ' +
                 'Se você se inscreveu em algo novo e ele não aparece, aguarde a atualização ou fale com a secretaria.</span>' +
               '</div>' +
-              '<a href="../eventos.html">Ver eventos →</a>' +
+              '<a href="../eventos-passados.html">Ver eventos →</a>' +
             '</li>';
           return;
         }
@@ -287,10 +287,7 @@
           }
 
           var linkPrograma = '';
-          if (/ECOS/i.test(nome)) {
-            linkPrograma = '<a href="../programacao-ecos-eneon.html" class="btn btn-cores-eneon" target="_blank" rel="noopener" ' +
-              'style="min-height:0;padding:0.55rem 1rem;font-size:0.9rem;">Ver programação completa →</a>';
-          } else if (/ENEON/i.test(nome)) {
+          if (/ENEON/i.test(nome) && !/ECOS/i.test(nome)) {
             linkPrograma = '<a href="../programacao-ix-eneon.html" class="btn btn-cores-eneon" target="_blank" rel="noopener" ' +
               'style="min-height:0;padding:0.55rem 1rem;font-size:0.9rem;">Ver programação completa →</a>';
           }
@@ -486,22 +483,8 @@
           .select('evento_id, eventos(id, nome, tipo)').eq('profile_id', perfil.id);
         if (rIns.error || !rIns.data || rIns.data.length === 0) return;
 
-        var html = '';
-        rIns.data.forEach(function (item) {
-          var ev = item.eventos;
-          if (!ev) return;
-          // Só eventos do tipo "congresso" têm submissão/resultado de trabalhos
-          if (ev.tipo !== 'congresso') return;
-          html += '<div class="convite-trabalhos" data-evento-id="' + ev.id + '">';
-          html += '<h3>📋 Resultado dos trabalhos — ' + escapar(ev.nome) + '</h3>';
-          html += '<p>As submissões de trabalhos científicos foram encerradas. ' +
-                  'O resultado da avaliação estará disponível a partir de <strong>06/07/2026</strong>.</p>';
-          html += '<div class="acoes">';
-          html += '<a href="../trabalhos-aprovados.html" class="btn btn-solid" target="_blank" rel="noopener">Ver resultado</a>';
-          html += '</div>';
-          html += '</div>';
-        });
-        alvo.insertAdjacentHTML('beforeend', html);
+        // Página pública de resultado (trabalhos-aprovados.html) foi retirada
+        // junto com o ECOS DO ENEON — sem evento ativo com submissão de trabalhos.
       }
 
       async function escolherCursoSocia(perfil, cursoId, cursoNome, cursoTurno, cursoEventoId) {
