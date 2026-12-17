@@ -31,34 +31,38 @@
     }
     .parceiro-cabecalho {
       display: flex;
-      align-items: center;
-      gap: 1.1rem;
-      flex-wrap: wrap;
-      margin-bottom: 1.1rem;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
     }
     .parceiro-cabecalho .parceiro-logo-tile {
-      height: 64px;
-      width: 64px;
-      flex-shrink: 0;
+      height: 110px;
+      width: fit-content;
+      min-width: 160px;
+      max-width: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
       background: var(--areia);
-      border-radius: 14px;
-      padding: 0.65rem;
+      border-radius: 16px;
+      padding: 1rem 1.75rem;
     }
-    .parceiro-cabecalho img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .parceiro-cabecalho img { max-height: 100%; max-width: 100%; width: auto; object-fit: contain; }
     .parceiro-cabecalho h2 { margin: 0; font-size: 1.35rem; letter-spacing: -0.01em; }
     .cupom-caixa {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 0.65rem;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem 1.5rem;
+      width: 100%;
       background: var(--verde-pastel);
       border: 1px dashed var(--verde-claro);
       border-radius: 12px;
-      padding: 0.75rem 1.15rem;
+      padding: 0.9rem 1.25rem;
       font-size: 0.95rem;
-      margin: 0.85rem 0;
+      margin: 1rem 0;
     }
     .cupom-caixa code {
       font-weight: 700;
@@ -69,6 +73,8 @@
       padding: 0.15rem 0.55rem;
       border-radius: 6px;
     }
+    .cupom-caixa .cupom-texto { display: flex; align-items: center; gap: 0.65rem; }
+    .cupom-caixa .copiar-aviso { font-size: 0.85rem; color: var(--verde-escuro); width: 100%; }
     .plano-grid {
       display: grid;
       gap: 1.1rem;
@@ -77,6 +83,8 @@
     }
     @media (min-width: 700px) { .plano-grid { grid-template-columns: repeat(3, 1fr); } }
     .plano-item {
+      display: flex;
+      flex-direction: column;
       border: 1px solid var(--borda);
       border-radius: 14px;
       padding: 1.25rem;
@@ -88,7 +96,8 @@
       border-color: var(--verde-claro);
     }
     .plano-item h4 { margin: 0 0 0.5rem; color: var(--verde-escuro); }
-    .plano-item ul { margin: 0.5rem 0 0.85rem 1.1rem; font-size: 0.88rem; color: var(--texto-suave); }
+    .plano-item ul { margin: 0.5rem 0 0.85rem 1.1rem; font-size: 0.88rem; color: var(--texto-suave); flex-grow: 1; }
+    .plano-item .btn { margin-top: auto; }
     .beneficios-lista {
       margin: 0.85rem 0 0 1.1rem;
       font-size: 0.92rem;
@@ -147,7 +156,9 @@
           <p>15% de desconto em todas as mensalidades das assinaturas Base, Pro e Premium: formação em estatística, Power BI, SQL, R, Python e machine learning.</p>
 
           <div class="cupom-caixa">
-            Cupom: <code>CECD15</code>
+            <span class="cupom-texto">Cupom de 15% de desconto: <code>CECD15</code></span>
+            <button type="button" class="btn btn-ghost" data-copiar-cupom="CECD15" style="padding:0.5rem 1.1rem;font-size:0.9rem;min-height:0;">Copiar cupom</button>
+            <span class="copiar-aviso"></span>
           </div>
 
           <div class="plano-grid">
@@ -242,5 +253,46 @@
   <script src="../js/config.js"></script>
   <script src="../js/supabase-client.js"></script>
   <script src="../js/area-comum.js"></script>
+  <script>
+    // Botão "Copiar cupom". Clipboard API quando disponível (precisa de https),
+    // senão cai no textarea + execCommand — mesmo padrão de associe-se.html.
+    (function () {
+      function copiar(texto) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(texto);
+        }
+        return new Promise(function (ok, falhou) {
+          var campo = document.createElement('textarea');
+          campo.value = texto;
+          campo.setAttribute('readonly', '');
+          campo.style.position = 'fixed';
+          campo.style.opacity = '0';
+          document.body.appendChild(campo);
+          campo.select();
+          var deu = false;
+          try { deu = document.execCommand('copy'); } catch (e) { deu = false; }
+          document.body.removeChild(campo);
+          deu ? ok() : falhou();
+        });
+      }
+
+      document.addEventListener('click', function (ev) {
+        var botao = ev.target.closest('[data-copiar-cupom]');
+        if (!botao) return;
+        var bloco = botao.closest('.cupom-caixa');
+        var aviso = bloco && bloco.querySelector('.copiar-aviso');
+        copiar(botao.getAttribute('data-copiar-cupom')).then(function () {
+          if (aviso) aviso.textContent = 'Cupom copiado.';
+        }).catch(function () {
+          if (aviso) aviso.textContent = 'Não consegui copiar aqui. Selecione o código e copie à mão.';
+        }).then(function () {
+          clearTimeout(botao._avisoTimer);
+          botao._avisoTimer = setTimeout(function () {
+            if (aviso) aviso.textContent = '';
+          }, 5000);
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
