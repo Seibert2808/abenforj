@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parceiros — Área da associada — Abenfo RJ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/area.css">
+  <link rel="icon" type="image/png" href="../assets/logo-abenforj.png">
+  <style>
+    .parceiro-bloco {
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 1.5rem;
+      margin-top: 1.75rem;
+    }
+    .parceiro-cabecalho {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+    .parceiro-cabecalho img { height: 48px; max-width: 150px; object-fit: contain; }
+    .parceiro-cabecalho h2 { margin: 0; font-size: 1.3rem; }
+    .cupom-caixa {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--verde-pastel);
+      border: 1px dashed var(--verde-claro);
+      border-radius: 6px;
+      padding: 0.6rem 1rem;
+      font-size: 0.95rem;
+      margin: 0.75rem 0;
+    }
+    .cupom-caixa code {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--verde-escuro);
+      letter-spacing: 0.03em;
+    }
+    .plano-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 1fr;
+      margin: 1rem 0;
+    }
+    @media (min-width: 700px) { .plano-grid { grid-template-columns: repeat(3, 1fr); } }
+    .plano-item {
+      border: 1px solid var(--borda);
+      border-radius: var(--raio);
+      padding: 1rem;
+    }
+    .plano-item h4 { margin: 0 0 0.4rem; color: var(--verde-escuro); }
+    .plano-item ul { margin: 0.5rem 0 0.75rem 1.1rem; font-size: 0.88rem; color: var(--texto-suave); }
+    .beneficios-lista {
+      margin: 0.75rem 0 0 1.1rem;
+      font-size: 0.92rem;
+      color: var(--texto-suave);
+    }
+    .beneficios-lista li { margin-bottom: 0.3rem; }
+  </style>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
+
+  <header class="site-header area-header">
+    <div class="header-inner">
+      <a href="/area" class="logo-link" aria-label="Área da associada — Início">
+        <img src="../assets/logo-abenforj.png" alt="Logo Abenfo RJ">
+        <div class="logo-text">Abenfo RJ<span>Área da associada</span></div>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-label="Abrir menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="/area">Início</a></li>
+          <li><a href="/area/carteirinha">Carteirinha</a></li>
+          <li><a href="/area/biblioteca">Biblioteca</a></li>
+          <li><a href="/area/cursos">Meus Eventos</a></li>
+          <li><a href="/area/parceiros">Parceiros</a></li>
+          <li><a href="/area/lai">Transparência</a></li>
+          <li><a href="/area/perfil">Perfil</a></li>
+          <li><span class="user-chip"><span class="mini-foto">A</span><span class="nome">Associada</span></span></li>
+          <li><button type="button" class="btn-sair">Sair</button></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="area-saudacao">
+      <div class="container">
+        <h1>Ganhe descontos com nossos parceiros</h1>
+        <p>Benefícios exclusivos para associadas da Abenfo RJ em dia com a anuidade.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:1rem;">
+      <div class="container">
+
+        <!-- Comunidade de Estatística / EstaTiDados -->
+        <article class="parceiro-bloco">
+          <div class="parceiro-cabecalho">
+            <img src="../assets/logo-parceiro-estatidados.png" alt="Logo Comunidade de Estatística / EstaTiDados">
+            <h2>Comunidade de Estatística (EstaTiDados)</h2>
+          </div>
+          <p>15% de desconto em todas as mensalidades das assinaturas Base, Pro e Premium: formação em estatística, Power BI, SQL, R, Python e machine learning.</p>
+
+          <div class="cupom-caixa">
+            Cupom: <code>CECD15</code>
+          </div>
+
+          <div class="plano-grid">
+            <div class="plano-item">
+              <h4>Base (~102h)</h4>
+              <ul>
+                <li>Power BI e Visualização de Dados</li>
+                <li>Estatística e Probabilidade</li>
+                <li>SQL</li>
+                <li>R, Python e Tidyverse</li>
+                <li>Machine Learning Clássico</li>
+              </ul>
+              <a href="https://pay.hotmart.com/M51924285C?off=2rg2pdoq" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">Assinar Base →</a>
+            </div>
+            <div class="plano-item">
+              <h4>Pro (~75h)</h4>
+              <ul>
+                <li>ML com Visão de Mercado</li>
+                <li>ML Escalável e AI Agents</li>
+                <li>Redes Neurais</li>
+                <li>Séries Temporais e Geoestatística</li>
+              </ul>
+              <a href="https://pay.hotmart.com/M51924285C?off=f1jxphhb" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">Assinar Pro →</a>
+            </div>
+            <div class="plano-item">
+              <h4>Premium (~196h)</h4>
+              <ul>
+                <li>Tudo do Pro</li>
+                <li>Governança e Engenharia de Dados</li>
+                <li>Gestão de Projetos e Metodologias Ágeis</li>
+                <li>Marketing Analytics</li>
+                <li>Mentoria de soft e hard skills</li>
+              </ul>
+              <a href="https://pay.hotmart.com/M51924285C?off=5jwfpx74" target="_blank" rel="noopener" class="btn btn-ghost" style="width:100%;">Assinar Premium →</a>
+            </div>
+          </div>
+
+          <p style="font-size:0.9rem;color:var(--texto-suave);">
+            O cupom <strong>CECD15</strong> também pode ser aplicado em
+            <a href="https://planosdados.comunidadeestatistica.com.br/" target="_blank" rel="noopener">planosdados.comunidadeestatistica.com.br</a>,
+            onde cada assinatura é explicada em detalhe. Mais sobre a comunidade em
+            <a href="http://comunidadedeestatistica.com.br/blog/" target="_blank" rel="noopener">comunidadedeestatistica.com.br</a>.
+          </p>
+        </article>
+
+        <!-- Solo3 -->
+        <article class="parceiro-bloco">
+          <div class="parceiro-cabecalho">
+            <img src="../assets/logo-parceiro-solo3.png" alt="Logo Solo3">
+            <h2>Solo3</h2>
+          </div>
+          <p>Plano Árvore da Solo3 <strong>gratuito por 12 meses</strong> para todas as associadas da Abenfo RJ, em qualquer categoria, com 1 cupom por mês, catálogo completo de benefícios, app e site.</p>
+
+          <h4 style="margin-top:1.25rem;">Alguns benefícios do catálogo</h4>
+          <ul class="beneficios-lista">
+            <li><strong>Brisa Dorée</strong> (produtos naturais com óleos essenciais): 50% de desconto</li>
+            <li><strong>Tupiniquim Vegs</strong> (refeições veganas congeladas): 5%</li>
+            <li><strong>Rio Ocean Boats</strong> (passeio de barco): 10%</li>
+            <li><strong>Voa Upcycling</strong> (jaquetas upcycling): 30%</li>
+            <li><strong>Davi Rezende</strong> (decoração e móveis upcycling): 10% a 20%</li>
+          </ul>
+
+          <div class="cupom-caixa" style="display:block;">
+            <strong>Como ativar:</strong> crie sua conta gratuita em
+            <a href="https://solo3.com.br" target="_blank" rel="noopener">solo3.com.br</a> e avise que é associada da Abenfo RJ
+            pelo e-mail <a href="mailto:contato@solo3.com.br">contato@solo3.com.br</a> ou WhatsApp
+            <a href="https://wa.me/5521984456260" target="_blank" rel="noopener">(21) 98445-6260</a>
+            para ativarem seu plano Árvore gratuito por 12 meses.
+          </div>
+        </article>
+
+        <p style="margin-top:2rem;font-size:0.9rem;color:var(--texto-suave);">
+          Conhece uma empresa que poderia virar parceira da Abenfo RJ? Escreva para
+          <a href="mailto:abenforio@gmail.com">abenforio@gmail.com</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" style="margin-top:2rem;">
+    <div class="container">
+      <div class="copyright" style="border:0;padding:1rem 0;">
+        © <span id="ano"></span> Abenfo RJ. Área da associada.
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById('ano').textContent = new Date().getFullYear();</script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/config.js"></script>
+  <script src="../js/supabase-client.js"></script>
+  <script src="../js/area-comum.js"></script>
+</body>
+</html>
