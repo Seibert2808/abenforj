@@ -11,30 +11,117 @@
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/png" href="assets/logo-abenforj.png">
   <style>
+    .page-hero .eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--verde);
+      margin-bottom: 0.75rem;
+    }
+    .page-hero h1 { font-size: clamp(2rem, 1.4vw + 1.6rem, 2.75rem); letter-spacing: -0.02em; }
+    .page-hero p { font-size: 1.05rem; max-width: 560px; }
+
+    .parceiros-intro { max-width: 640px; }
+    .parceiros-intro p { font-size: 1.05rem; color: var(--texto-suave); }
+
+    .parceiros-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    @media (min-width: 768px) { .parceiros-grid { grid-template-columns: repeat(2, 1fr); gap: 1.75rem; } }
+
     .parceiro-card {
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 1rem;
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 16px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+    }
+    .parceiro-card::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--verde-claro), var(--verde-escuro));
+      opacity: 0.85;
+    }
+    .parceiro-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(63, 95, 77, 0.12);
+      border-color: var(--verde-claro);
     }
     .parceiro-logo {
-      height: 56px;
+      height: 72px;
+      width: 72px;
       display: flex;
       align-items: center;
+      justify-content: center;
+      background: var(--areia);
+      border-radius: 14px;
+      padding: 0.75rem;
     }
-    .parceiro-logo img { max-height: 56px; max-width: 170px; object-fit: contain; }
-    .parceiro-card h3 { margin: 0; }
+    .parceiro-logo img { max-height: 100%; max-width: 100%; object-fit: contain; }
+    .parceiro-card h3 { margin: 0; font-size: 1.2rem; letter-spacing: -0.01em; }
+    .parceiro-card p { color: var(--texto-suave); line-height: 1.55; margin: 0; }
     .parceiro-selo {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
+      letter-spacing: 0.02em;
       color: var(--verde-escuro);
       background: var(--verde-pastel);
       border-radius: 999px;
-      padding: 0.3rem 0.75rem;
+      padding: 0.35rem 0.85rem;
       width: fit-content;
+      margin-top: 0.25rem;
     }
+
+    .parceiros-cta {
+      margin-top: 3.5rem;
+      background: var(--branco);
+      border: 1px solid var(--borda);
+      border-radius: 20px;
+      box-shadow: 0 20px 48px rgba(31, 42, 35, 0.06);
+      overflow: hidden;
+    }
+    .parceiros-cta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+    @media (min-width: 720px) { .parceiros-cta-grid { grid-template-columns: 1fr 1fr; } }
+    .parceiros-cta-col {
+      padding: 2.5rem;
+    }
+    @media (min-width: 720px) {
+      .parceiros-cta-col:first-child { border-right: 1px solid var(--borda); }
+    }
+    @media (max-width: 719px) {
+      .parceiros-cta-col:first-child { border-bottom: 1px solid var(--borda); }
+    }
+    .parceiros-cta-col .eyebrow {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--verde);
+      margin-bottom: 0.6rem;
+    }
+    .parceiros-cta-col h3 { font-size: 1.3rem; margin-bottom: 0.6rem; letter-spacing: -0.01em; }
+    .parceiros-cta-col p { color: var(--texto-suave); line-height: 1.55; margin-bottom: 1.5rem; }
+    .parceiros-cta-col .btn { width: 100%; padding: 0.95rem 1.5rem; border-radius: 10px; font-size: 0.98rem; }
+    .parceiros-cta-col .btn-solid { box-shadow: 0 10px 24px rgba(63, 95, 77, 0.22); }
   </style>
 </head>
 <body>
@@ -68,6 +155,7 @@
   <main id="conteudo">
     <section class="page-hero">
       <div class="container">
+        <span class="eyebrow">Benefícios exclusivos</span>
         <h1>Parceiros</h1>
         <p>Empresas que apoiam a Abenfo RJ e oferecem condições especiais para a nossa categoria.</p>
       </div>
@@ -75,12 +163,12 @@
 
     <section class="section">
       <div class="container">
-        <div class="prose">
+        <div class="parceiros-intro">
           <p>A Abenfo RJ constrói parcerias com empresas alinhadas ao cuidado com a saúde, o bem-estar e a sustentabilidade. Os cupons e condições de cada parceria são exclusivos para associadas em dia e ficam disponíveis na área restrita.</p>
         </div>
 
-        <div class="grid grid-2" style="margin-top:2rem;">
-          <article class="card parceiro-card">
+        <div class="parceiros-grid">
+          <article class="parceiro-card">
             <div class="parceiro-logo">
               <img src="assets/logo-parceiro-estatidados.png" alt="Logo Comunidade de Estatística / EstaTiDados">
             </div>
@@ -89,7 +177,7 @@
             <span class="parceiro-selo">Desconto exclusivo para associadas</span>
           </article>
 
-          <article class="card parceiro-card">
+          <article class="parceiro-card">
             <div class="parceiro-logo">
               <img src="assets/logo-parceiro-solo3.png" alt="Logo Solo3">
             </div>
@@ -99,17 +187,19 @@
           </article>
         </div>
 
-        <div class="section section-areia" style="margin-top:3rem;border-radius:var(--raio);">
-          <div class="grid grid-2">
-            <div>
-              <h3 style="margin-bottom:0.5rem;">Já é associada?</h3>
-              <p>Acesse a área restrita para ver os cupons, códigos e instruções de cada parceria.</p>
-              <a href="login.html" class="btn btn-solid" style="margin-top:1rem;">Entrar na área do associado</a>
+        <div class="parceiros-cta">
+          <div class="parceiros-cta-grid">
+            <div class="parceiros-cta-col">
+              <span class="eyebrow">Já é associada</span>
+              <h3>Acesse seus cupons</h3>
+              <p>Entre na área restrita para ver os cupons, códigos e instruções de cada parceria.</p>
+              <a href="login.html" class="btn btn-solid">Entrar na área do associado</a>
             </div>
-            <div>
-              <h3 style="margin-bottom:0.5rem;">Ainda não é associada?</h3>
-              <p>Associe-se para ter acesso a esses e outros benefícios exclusivos da Abenfo RJ.</p>
-              <a href="associe-se.html" class="btn btn-ghost" style="margin-top:1rem;">Quero me associar</a>
+            <div class="parceiros-cta-col">
+              <span class="eyebrow">Ainda não é associada</span>
+              <h3>Associe-se à Abenfo RJ</h3>
+              <p>Tenha acesso a esses e outros benefícios exclusivos, além de voz ativa na nossa categoria.</p>
+              <a href="associe-se.html" class="btn btn-ghost">Quero me associar</a>
             </div>
           </div>
         </div>

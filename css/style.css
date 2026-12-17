@@ -84,8 +84,10 @@ p { margin-bottom: 1rem; color: var(--texto-suave); }
 .site-header {
   position: sticky;
   top: 0;
-  background: var(--branco);
-  border-bottom: 1px solid var(--borda);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid rgba(221, 225, 221, 0.7);
   z-index: 100;
 }
 
@@ -94,7 +96,7 @@ p { margin-bottom: 1rem; color: var(--texto-suave); }
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 1.25rem;
-  max-width: var(--container);
+  max-width: 1280px;
   margin: 0 auto;
   gap: 1.5rem;
 }
@@ -136,11 +138,12 @@ p { margin-bottom: 1rem; color: var(--texto-suave); }
 
 .main-nav a {
   display: inline-block;
-  padding: 0.55rem 0.85rem;
+  padding: 0.5rem 0.65rem;
   border-radius: 6px;
   color: var(--texto);
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
   transition: background var(--transicao), color var(--transicao);
 }
 
@@ -150,7 +153,7 @@ p { margin-bottom: 1rem; color: var(--texto-suave); }
   color: var(--verde-escuro);
 }
 
-@media (max-width: 920px) {
+@media (max-width: 1180px) {
   .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
   .main-nav {
     position: absolute;
