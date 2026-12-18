@@ -727,6 +727,11 @@ form textarea { min-height: 140px; resize: vertical; }
 }
 .site-footer .footer-social a:hover { color: var(--branco); }
 .site-footer .footer-social strong { font-weight: 600; }
+.site-footer .footer-endereco {
+  text-align: center;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
 .site-footer .copyright {
   padding-top: 1rem;
   font-size: 0.8rem;
