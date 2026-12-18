@@ -10,6 +10,31 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
   <link rel="icon" type="image/png" href="assets/logo-abenforj.png">
+  <style>
+    .card-recurso {
+      display: flex;
+      flex-direction: column;
+      border-radius: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--transicao), box-shadow var(--transicao), border-color var(--transicao);
+    }
+    .card-recurso::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--verde-claro), var(--verde-escuro));
+      opacity: 0.85;
+    }
+    .card-recurso:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(63, 95, 77, 0.12);
+      border-color: var(--verde-claro);
+    }
+    .card-recurso h3 { font-size: 1.15rem; letter-spacing: -0.01em; }
+    .card-recurso a { margin-top: auto; padding-top: 1rem; font-weight: 600; }
+  </style>
 </head>
 <body>
   <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
@@ -64,19 +89,28 @@
         </div>
 
         <div class="grid grid-3">
-          <article class="card">
+          <article class="card card-recurso">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            </div>
             <h3>Missão</h3>
             <p>Defender e promover a enfermagem obstétrica como prática essencial à saúde da mulher e do recém-nascido.</p>
             <a href="missao.html">Saiba mais →</a>
           </article>
 
-          <article class="card">
+          <article class="card card-recurso">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg>
+            </div>
             <h3>Cursos</h3>
             <p>Capacitação continuada em reanimação neonatal, manejo da amamentação e cuidado obstétrico baseado em evidências.</p>
             <a href="cursos.html">Ver cursos →</a>
           </article>
 
-          <article class="card">
+          <article class="card card-recurso">
+            <div class="icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="3"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
             <h3>Eventos</h3>
             <p>Encontros, seminários e fóruns promovidos pela Abenfo RJ e parceiros, abertos à categoria.</p>
             <a href="eventos-passados.html">Ver agenda →</a>
