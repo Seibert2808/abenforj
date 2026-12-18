@@ -186,10 +186,12 @@ p { margin-bottom: 1rem; color: var(--texto-suave); }
 }
 
 /* Hero com foto de fundo.
-   A imagem (2560×1440, 16:9) é mostrada INTEIRA, sem corte — a caixa usa o
-   mesmo aspect-ratio da foto, então object-fit:cover nunca precisa cortar
-   nada. Os rostos ficam sempre entre ~22% e ~48% da altura da imagem;
-   abaixo disso (barriga/mãos/avental) nunca tem rosto.
+   A imagem é 2560×1440 (16:9), mas em 16:9 a caixa fica mais alta que a
+   tela em quase qualquer monitor — o header/CTA ficavam fora da primeira
+   dobra, obrigando a rolar pra ver do que o site trata. Caixa recortada em
+   2.4:1 (bem mais baixa), com object-position vertical em ~30% pra manter
+   os dois rostos (que ficam entre ~0% e ~48% da altura original) dentro do
+   enquadramento; perde-se só uma faixa do avental/mãos lá embaixo.
    Até 1099px: foto e texto EMPILHADOS (texto num bloco sólido abaixo) —
    larguras estreitas dão pouca altura de imagem em pixels, sem espaço
    seguro pro texto.
@@ -202,13 +204,15 @@ p { margin-bottom: 1rem; color: var(--texto-suave); }
 .hero-foto-bg {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 2.4 / 1;
+  max-height: 620px;
   overflow: hidden;
 }
 .hero-foto-bg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center 30%;
   display: block;
 }
 .hero-foto-scrim { display: none; }
